@@ -403,3 +403,4 @@ flycheck_*.el
 *.fdb_latexmk
 examples/*.sty
 examples/*.pdf
+.pixi/

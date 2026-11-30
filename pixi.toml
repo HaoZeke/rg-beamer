@@ -1,0 +1,12 @@
+[workspace]
+name = "rg-beamer"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+# tectonic is the XeTeX engine the theme targets (fontspec is loaded by the
+# document); the search path points it at the theme sources.
+[dependencies]
+tectonic = "*"
+
+[tasks]
+demo = "tectonic -Z search-path=theme examples/demo.tex"
