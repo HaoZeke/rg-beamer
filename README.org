@@ -30,7 +30,7 @@ export TEXINPUTS="$HOME/Git/Github/TeX/rg-beamer/theme:"
 Card and figure layouts: =\usepackage{rgpair}= after the theme gives
 =\rgpair= (two titled columns, bullets and an equation each), =\rgfill=
 (two titled cards over two number cards and a footer claim),
-=\rgfigclaim=, =\rgfigside= and =\rgfigtwo= (figure layouts), plus
+=\rgfigclaim=, =\rgfigside= and =\rgfigtwo= (figure layouts), =\rgchrome{title}{footer}= (title bar, footer claim and frame number for a hand-drawn or card frame), =\rgeqfit{}= (an equation shrunk to fit a card), plus
 =\bu{}= for a bullet line and =\eq{}= for math inside a sans node.
 
 =noprogress= fills the foot bar. Frame option =standout= is a steel

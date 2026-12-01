@@ -176,3 +176,26 @@
     {\textbf{#4}\\[1.2pt]#5};
 \end{tikzpicture}%
 }
+% Frame chrome for the card layouts: paper field, title bar, footer claim and
+% frame number. Call before \rgpair, \rgfigside or a hand-drawn body.
+\newcommand{\rgchrome}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[rgpaper] (current page.south west) rectangle (current page.north east);
+  \fill[rgsteel] (current page.north west) rectangle ([yshift=-13.2mm]current page.north east);
+  \fill[rgcopper] ([yshift=-13.2mm]current page.north west) rectangle ([yshift=-14.0mm]current page.north east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{15}{17}\selectfont, text width=148mm]
+    at ([xshift=7.2mm,yshift=-7.0mm]current page.north west) {#1};
+  \fill[rgsteel] (current page.south west) rectangle ([yshift=14.4mm]current page.south east);
+  \fill[rgcopper] ([yshift=14.4mm]current page.south west) rectangle ([yshift=15.0mm]current page.south east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\fontsize{8}{10}\selectfont, text width=134mm]
+    at ([xshift=6.6mm,yshift=7.2mm]current page.south west) {#2};
+  \node[anchor=east, text=rgpaper, font=\sffamily\fontsize{8}{10}\selectfont]
+    at ([xshift=-4.5mm,yshift=7.2mm]current page.south east)
+    {\insertframenumber\,/\,\inserttotalframenumber};
+\end{tikzpicture}%
+}
+% An \rgeq that shrinks to fit a number card (66 mm) and never grows.
+\newsavebox{\rg@eqbox}
+\newcommand{\rgeqfit}[1]{%
+  \sbox{\rg@eqbox}{\rgeq{#1}}%
+  \ifdim\wd\rg@eqbox>66mm\resizebox{66mm}{!}{\usebox{\rg@eqbox}}\else\usebox{\rg@eqbox}\fi}
