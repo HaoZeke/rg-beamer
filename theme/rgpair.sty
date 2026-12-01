@@ -1,0 +1,178 @@
+%% rgpair: card and figure layouts for the rg theme, from the Leiden seminar deck.
+%% \rgpair, \rgfill, \rgfigclaim, \rgfigside, \rgfigtwo, plus \bu, \eq, \rgeq.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{rgpair}[2026/12/01 rg card layouts]
+\RequirePackage{tikz}
+% Live math inside sffamily TikZ nodes. Letters go in mbox.
+\newcommand{\eq}[1]{\mbox{\normalfont$#1$}}
+\newcommand{\bu}[1]{\makebox[1.05em][l]{\textbullet}#1\par\vspace{1.4pt}}
+\newcommand{\rgeq}[1]{{\normalfont\fontsize{12.5}{15}\selectfont$#1$}}
+% Two columns, each a prose card over a number card. No empty white field.
+\newcommand{\rgpair}[6]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[white]
+    ([xshift=6.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=-58.0mm]current page.north west);
+  \fill[rgsteel]
+    ([xshift=6.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=-23.6mm]current page.north west);
+  \fill[rgcopper]
+    ([xshift=6.2mm,yshift=-23.6mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=-24.2mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+    at ([xshift=8.2mm,yshift=-20.0mm]current page.north west) {#1};
+  \node[anchor=north west, text=rgink, text width=68.4mm, align=left,
+        font=\sffamily\fontsize{7.6}{9.6}\selectfont]
+    at ([xshift=8.2mm,yshift=-26.0mm]current page.north west) {#2};
+  \fill[rgsteel]
+    ([xshift=6.2mm,yshift=-60.0mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=16.4mm]current page.south west);
+  \fill[rgcopper]
+    ([xshift=6.2mm,yshift=-60.0mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=-60.6mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{14}{16}\selectfont,
+        text width=68.4mm]
+    at ([xshift=8.2mm,yshift=-67.2mm]current page.north west) {#3};
+  \fill[white]
+    ([xshift=81.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-58.0mm]current page.north west);
+  \fill[rgteal]
+    ([xshift=81.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-23.6mm]current page.north west);
+  \fill[rgcopper]
+    ([xshift=81.2mm,yshift=-23.6mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-24.2mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+    at ([xshift=83.2mm,yshift=-20.0mm]current page.north west) {#4};
+  \node[anchor=north west, text=rgink, text width=68.4mm, align=left,
+        font=\sffamily\fontsize{7.6}{9.6}\selectfont]
+    at ([xshift=83.2mm,yshift=-26.0mm]current page.north west) {#5};
+  \fill[rgteal]
+    ([xshift=81.2mm,yshift=-60.0mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=16.4mm]current page.south west);
+  \fill[rgcopper]
+    ([xshift=81.2mm,yshift=-60.0mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-60.6mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{14}{16}\selectfont,
+        text width=68.4mm]
+    at ([xshift=83.2mm,yshift=-67.2mm]current page.north west) {#6};
+\end{tikzpicture}%
+}
+% Fullbleed shell: title, two prose cards, two number cards, footer.
+\newcommand{\rgfill}[8]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[rgpaper] (current page.south west) rectangle (current page.north east);
+  \fill[rgsteel] (current page.north west) rectangle ([yshift=-13.2mm]current page.north east);
+  \fill[rgcopper] ([yshift=-13.2mm]current page.north west) rectangle ([yshift=-14.0mm]current page.north east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{15}{17}\selectfont]
+    at ([xshift=7.2mm,yshift=-7.4mm]current page.north west) {#1};
+  \fill[rgsteel] (current page.south west) rectangle ([yshift=14.4mm]current page.south east);
+  \fill[rgcopper] ([yshift=14.4mm]current page.south west) rectangle ([yshift=15.0mm]current page.south east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\fontsize{7.2}{9.0}\selectfont,
+        text width=146mm]
+    at ([xshift=6.6mm,yshift=7.2mm]current page.south west) {#8};
+  \fill[white]
+    ([xshift=6.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=-58.0mm]current page.north west);
+  \fill[rgteal]
+    ([xshift=6.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=-23.2mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+    at ([xshift=8.2mm,yshift=-19.8mm]current page.north west) {#2};
+  \node[anchor=north west, text=rgink, font=\sffamily\fontsize{7.4}{9.4}\selectfont,
+        text width=68mm, align=left]
+    at ([xshift=8.2mm,yshift=-25.0mm]current page.north west) {#3};
+  \fill[rgsteel]
+    ([xshift=6.2mm,yshift=-60.0mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=16.4mm]current page.south west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{14}{16}\selectfont,
+        text width=68mm]
+    at ([xshift=8.2mm,yshift=-67.2mm]current page.north west) {#4};
+  \fill[white]
+    ([xshift=81.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-58.0mm]current page.north west);
+  \fill[rgteal]
+    ([xshift=81.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-23.2mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+    at ([xshift=83.2mm,yshift=-19.8mm]current page.north west) {#5};
+  \node[anchor=north west, text=rgink, font=\sffamily\fontsize{7.4}{9.4}\selectfont,
+        text width=68mm, align=left]
+    at ([xshift=83.2mm,yshift=-25.0mm]current page.north west) {#6};
+  \fill[rgteal]
+    ([xshift=81.2mm,yshift=-60.0mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=16.4mm]current page.south west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{14}{16}\selectfont,
+        text width=68mm]
+    at ([xshift=83.2mm,yshift=-67.2mm]current page.north west) {#7};
+\end{tikzpicture}%
+}
+% White body. Figure sits in the remaining box, no mint field.
+\newcommand{\rgfigclaim}[3]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \fill[rgsteel] (current page.north west) rectangle ([yshift=-13.2mm]current page.north east);
+  \fill[rgcopper] ([yshift=-13.2mm]current page.north west) rectangle ([yshift=-14.0mm]current page.north east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{14}{16}\selectfont]
+    at ([xshift=7.2mm,yshift=-7.4mm]current page.north west) {#1};
+  \node[anchor=north, inner sep=0]
+    at ([yshift=-15.2mm]current page.north)
+    {\includegraphics[width=154mm,height=60mm,keepaspectratio]{#2}};
+  \fill[rgsteel] (current page.south west) rectangle ([yshift=16.0mm]current page.south east);
+  \fill[rgcopper] ([yshift=16.0mm]current page.south west) rectangle ([yshift=16.6mm]current page.south east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\fontsize{7.2}{9.0}\selectfont,
+        text width=146mm]
+    at ([xshift=6.6mm,yshift=8.2mm]current page.south west) {#3};
+\end{tikzpicture}%
+}
+% Figure left, claim card right. For square art.
+\newcommand{\rgfigside}[5]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \fill[rgsteel] (current page.north west) rectangle ([yshift=-13.2mm]current page.north east);
+  \fill[rgcopper] ([yshift=-13.2mm]current page.north west) rectangle ([yshift=-14.0mm]current page.north east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{14}{16}\selectfont]
+    at ([xshift=7.2mm,yshift=-7.4mm]current page.north west) {#1};
+  \node[anchor=north west, inner sep=0]
+    at ([xshift=6.2mm,yshift=-16.0mm]current page.north west)
+    {\includegraphics[width=82mm,height=62mm,keepaspectratio]{#2}};
+  \fill[rgteal]
+    ([xshift=92.0mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-23.6mm]current page.north west);
+  \fill[rgcopper]
+    ([xshift=92.0mm,yshift=-23.6mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-24.2mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{10}{12}\selectfont]
+    at ([xshift=94.0mm,yshift=-20.0mm]current page.north west) {#3};
+  \node[anchor=north west, text=rgink, text width=56mm, align=left,
+        font=\sffamily\fontsize{7.2}{9.2}\selectfont]
+    at ([xshift=94.0mm,yshift=-26.4mm]current page.north west) {#4};
+  \fill[rgsteel] (current page.south west) rectangle ([yshift=14.0mm]current page.south east);
+  \fill[rgcopper] ([yshift=14.0mm]current page.south west) rectangle ([yshift=14.6mm]current page.south east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\fontsize{7.2}{9.0}\selectfont,
+        text width=146mm]
+    at ([xshift=6.6mm,yshift=7.0mm]current page.south west) {#5};
+\end{tikzpicture}%
+}
+% Two figures, one claim. White body.
+\newcommand{\rgfigtwo}[5]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \fill[rgsteel] (current page.north west) rectangle ([yshift=-13.2mm]current page.north east);
+  \fill[rgcopper] ([yshift=-13.2mm]current page.north west) rectangle ([yshift=-14.0mm]current page.north east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{14}{16}\selectfont]
+    at ([xshift=7.2mm,yshift=-7.4mm]current page.north west) {#1};
+  \node[anchor=north, inner sep=0]
+    at ([xshift=40.0mm,yshift=-15.2mm]current page.north west)
+    {\includegraphics[width=74mm,height=58mm,keepaspectratio]{#2}};
+  \node[anchor=north, inner sep=0]
+    at ([xshift=-40.0mm,yshift=-15.2mm]current page.north east)
+    {\includegraphics[width=74mm,height=58mm,keepaspectratio]{#3}};
+  \fill[rgsteel] (current page.south west) rectangle ([yshift=16.8mm]current page.south east);
+  \fill[rgcopper] ([yshift=16.8mm]current page.south west) rectangle ([yshift=17.4mm]current page.south east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\fontsize{7.2}{9.0}\selectfont,
+        text width=146mm]
+    at ([xshift=6.6mm,yshift=8.6mm]current page.south west)
+    {\textbf{#4}\\[1.2pt]#5};
+\end{tikzpicture}%
+}
