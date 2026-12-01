@@ -10,11 +10,16 @@
 \setbeamerfont{frametitle}{size*={20pt}{24pt}, series=\bfseries}
 \setbeamerfont{framesubtitle}{size=\small, series=\mdseries}
 \setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\large}
 \setbeamerfont{footnote}{size=\tiny}
 \setbeamerfont{caption}{size=\footnotesize}
 \setbeamerfont{page number in head/foot}{size=\tiny}
 
 \makeatletter
+%% Tectonic is XeTeX. Without this the theme falls back to Latin Modern.
+\ifdefined\XeTeXrevision
+  \@ifpackageloaded{fontspec}{}{\RequirePackage{fontspec}}%
+\fi
 \@ifpackageloaded{fontspec}{%
   \IfFontExistsTF{Source Serif 4 Display}{%
     \newfontfamily\rgdisplay{Source Serif 4 Display}[%

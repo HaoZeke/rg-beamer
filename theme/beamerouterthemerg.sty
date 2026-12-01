@@ -17,7 +17,8 @@
 \def\rg@setprogress{%
   \rg@progresswd=\paperwidth
   \ifdefstring{\rg@progress}{false}{}{%
-    \ifnum\inserttotalframenumber>0
+    %% First pass reports total=1. paperwidth * frame then overflows ~36.
+    \ifnum\inserttotalframenumber>1
       \divide\rg@progresswd by \inserttotalframenumber
       \multiply\rg@progresswd by \insertframenumber
     \fi
@@ -38,7 +39,9 @@
   \rg@split=0.40\paperheight
   \begin{tikzpicture}
     \useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
-    \ifbool{rg@standout}{%
+    \ifbool{rg@fullbleed}{%
+      \fill[rgpaper] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+    }{\ifbool{rg@standout}{%
       \fill[rgsteel] (0,0) rectangle (\the\paperwidth,\the\paperheight);
     }{%
       \ifnum\insertframenumber=1
@@ -60,7 +63,11 @@
         \node[anchor=south west, text=rgmute, inner sep=0, font=\footnotesize]
           at (8mm, 5.5mm) {\insertdate};
       \else
-        \fill[rgpaper] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+        \ifbool{rg@whitefig}{%
+          \fill[white] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+        }{%
+          \fill[rgpaper] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+        }%
         \fill[rgsteel]
           (0, \the\paperheight-\rg@barht)
           rectangle (\the\paperwidth, \the\paperheight);
@@ -70,34 +77,43 @@
         \node[anchor=west, text=rgpaper, inner sep=0]
           at (8mm, \the\paperheight-0.52\rg@barht)
           {\rg@fonttitle\insertframetitle};
-        \fill[rgtrack] (0,0) rectangle (\the\paperwidth, \rg@progressht);
-        \fill[rgcopper] (0,0) rectangle (\rg@progresswd, \rg@progressht);
-        \node[anchor=south west, text=rgmute, inner sep=0, font=\tiny]
-          at (8mm, \rg@progressht+1.4mm) {\insertinstitute};
-        \node[anchor=south east, text=rgmute, inner sep=0, font=\tiny]
-          at (\the\paperwidth-6mm, \rg@progressht+1.4mm)
-          {\insertframenumber\,/\,\inserttotalframenumber};
+        \ifbool{rg@whitefig}{}{%
+          \fill[rgtrack] (0,0) rectangle (\the\paperwidth, \rg@progressht);
+          \fill[rgcopper] (0,0) rectangle (\rg@progresswd, \rg@progressht);
+          \node[anchor=south west, text=rgmute, inner sep=0, font=\tiny]
+            at (8mm, \rg@progressht+1.4mm) {\insertinstitute};
+          \node[anchor=south east, text=rgmute, inner sep=0, font=\tiny]
+            at (\the\paperwidth-6mm, \rg@progressht+1.4mm)
+            {\insertframenumber\,/\,\inserttotalframenumber};
+        }%
       \fi
+    }%
     }%
   \end{tikzpicture}%
 }
 
 %% Space for the painted bar. Title itself is in the canvas.
 \defbeamertemplate*{headline}{rg}{%
+  \ifbool{rg@fullbleed}{}{%
   \ifbool{rg@standout}{}{%
     \ifnum\insertframenumber=1
     \else
       \vspace*{12.2mm}%
     \fi
   }%
+  }%
 }
 \defbeamertemplate*{frametitle}{rg}{}
 \defbeamertemplate*{footline}{rg}{%
+  \ifbool{rg@fullbleed}{}{%
+  \ifbool{rg@whitefig}{}{%
   \ifbool{rg@standout}{}{%
     \ifnum\insertframenumber=1
     \else
       \vspace*{5.4mm}%
     \fi
+  }%
+  }%
   }%
 }
 \setbeamertemplate{background canvas}{}

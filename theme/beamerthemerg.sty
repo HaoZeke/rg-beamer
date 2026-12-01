@@ -4,6 +4,7 @@
 
 \RequirePackage{etoolbox}
 \RequirePackage{tikz}
+\usetikzlibrary{positioning}
 
 \DeclareOptionBeamer{progress}{\def\rg@progress{true}}
 \DeclareOptionBeamer{noprogress}{\def\rg@progress{false}}
@@ -12,15 +13,113 @@
 
 \makeatletter
 \providebool{rg@standout}
+\providebool{rg@fullbleed}
+\providebool{rg@whitefig}
 \makeatother
 
 \useinnertheme{rg}
 \useoutertheme{rg}
 \usecolortheme{rg}
 \usefonttheme{rg}
+%% Sans body. Serif math. Otherwise \mathbf{R} has no glyph.
+\usefonttheme[onlymath]{serif}
 
-\setbeamersize{text margin left=8mm, text margin right=8mm}
+\setbeamersize{text margin left=6mm, text margin right=6mm}
+%% Fill the remaining paper under the title bar. Do not also set width
+%% unless the figure is wider than the page.
+%% Height-limited (square / portrait-ish). Leaves a caption line.
+\newcommand{\rgfigh}[1]{%
+  \noindent\hbox to\textwidth{\hss
+    \includegraphics[height=0.72\paperheight,keepaspectratio]{#1}%
+  \hss}\par
+}
+%% Width-limited (wide landscapes / flowcharts).
+\newcommand{\rgfigw}[1]{%
+  \noindent
+  \includegraphics[width=\textwidth,height=0.72\paperheight,keepaspectratio]{#1}\par
+}
+%% eOn-geometry shell. Use on [fullbleed] so the rg canvas does not paint.
+\newcommand{\rgeonshell}[6]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[rgpaper] (current page.south west) rectangle (current page.north east);
+  \fill[rgsteel] (current page.north west) rectangle ([yshift=-13.2mm]current page.north east);
+  \fill[rgcopper] ([yshift=-13.2mm]current page.north west) rectangle ([yshift=-14.0mm]current page.north east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{15}{17}\selectfont]
+    at ([xshift=7.2mm,yshift=-7.4mm]current page.north west) {#1};
+  \fill[rgsteel] (current page.south west) rectangle ([yshift=14.4mm]current page.south east);
+  \fill[rgcopper] ([yshift=14.4mm]current page.south west) rectangle ([yshift=15.0mm]current page.south east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\fontsize{7}{8.5}\selectfont,
+        text width=146mm]
+    at ([xshift=6.6mm,yshift=7.2mm]current page.south west) {#6};
+  \fill[white]
+    ([xshift=6.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=16.4mm]current page.south west);
+  \fill[rgteal]
+    ([xshift=6.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=78.8mm,yshift=-21.2mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{8}{10}\selectfont]
+    at ([xshift=8.2mm,yshift=-18.8mm]current page.north west) {#2};
+  \node[anchor=north west, text=rgink, font=\sffamily\fontsize{6.5}{8.2}\selectfont,
+        text width=68mm, align=left]
+    at ([xshift=8.2mm,yshift=-22.6mm]current page.north west) {#3};
+  \fill[white]
+    ([xshift=81.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=16.4mm]current page.south west);
+  \fill[rgteal]
+    ([xshift=81.2mm,yshift=-16.4mm]current page.north west)
+    rectangle ([xshift=153.8mm,yshift=-21.2mm]current page.north west);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{8}{10}\selectfont]
+    at ([xshift=83.2mm,yshift=-18.8mm]current page.north west) {#4};
+  \node[anchor=north west, text=rgink, font=\sffamily\fontsize{6.5}{8.2}\selectfont,
+        text width=68mm, align=left]
+    at ([xshift=83.2mm,yshift=-22.6mm]current page.north west) {#5};
+\end{tikzpicture}%
+}
+%% Org special blocks: #+BEGIN_rgshell / #+BEGIN_rgfigframe
+\newenvironment{rgshell}[5]{%
+  \rgeonshell{\insertframetitle}{#1}{#2}{#3}{#4}{#5}%
+}{}
+\newenvironment{rgfigframe}[2]{%
+  \rgeonfig{\insertframetitle}{#1}{#2}%
+}{}
+\newcommand{\rgeonfig}[3]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[white] (current page.south west) rectangle (current page.north east);
+  \fill[rgsteel] (current page.north west) rectangle ([yshift=-13.2mm]current page.north east);
+  \fill[rgcopper] ([yshift=-13.2mm]current page.north west) rectangle ([yshift=-14.0mm]current page.north east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\bfseries\fontsize{15}{17}\selectfont]
+    at ([xshift=7.2mm,yshift=-7.4mm]current page.north west) {#1};
+  \fill[rgsteel] (current page.south west) rectangle ([yshift=10.0mm]current page.south east);
+  \fill[rgcopper] ([yshift=10.0mm]current page.south west) rectangle ([yshift=10.6mm]current page.south east);
+  \node[anchor=west, text=rgpaper, font=\sffamily\fontsize{8}{10}\selectfont,
+        text width=146mm]
+    at ([xshift=6.6mm,yshift=4.6mm]current page.south west) {#3};
+  \node[anchor=center]
+    at ([yshift=2mm]current page.center)
+    {\includegraphics[width=148mm,height=58mm,keepaspectratio]{#2}};
+\end{tikzpicture}%
+}
+%% Two stacked cards. Fills the body the way the eOn frame fills the paper.
+\newcommand{\rgcards}[4]{%
+  \vspace{0.2em}%
+  \noindent
+  \begin{tikzpicture}
+    \node[anchor=north west, fill=rgteal, text=rgpaper,
+          minimum height=0.28\paperheight, inner sep=5mm,
+          text width=\dimexpr\textwidth-10mm\relax, align=left]
+      (a) {\textbf{\large #1}\\[0.45em]#2};
+    \node[anchor=north west, fill=rgcopper, text=rgpaper,
+          minimum height=0.28\paperheight, inner sep=5mm,
+          text width=\dimexpr\textwidth-10mm\relax, align=left,
+          below=2.4mm of a]
+      {\textbf{\large #3}\\[0.45em]#4};
+  \end{tikzpicture}\par
+}
 \setbeamertemplate{navigation symbols}{}
+%% Beamer centres by default. Sparse frames then float in the cream.
+\makeatletter
+\AtBeginDocument{\beamer@centeredfalse}
+\makeatother
 
 %% Same option name as Metropolis so existing org snippets keep working.
 \makeatletter
@@ -35,8 +134,17 @@
 }
 %% Standout used to leave fg=rgpaper set. The next content frame
 %% then painted body text in paper on paper.
+\define@key{beamerframe}{fullbleed}[true]{%
+  \rg@fullbleedtrue
+  \setkeys{beamerframe}{plain}%
+}
+\define@key{beamerframe}{whitefig}[true]{%
+  \rg@whitefigtrue
+}
 \pretocmd{\beamer@reseteecodes}{%
   \rg@standoutfalse
+  \rg@fullbleedfalse
+  \rg@whitefigfalse
   \setbeamercolor{normal text}{fg=rgink, bg=rgpaper}%
   \setbeamercolor{local structure}{fg=rgsteel}%
   \setbeamerfont{normal text}{size=\normalsize, series=\mdseries}%
